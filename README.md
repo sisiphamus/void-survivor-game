@@ -1,31 +1,13 @@
 # Void Survivor
 
-A wave-based survival shooter that fits in a single HTML file.
+There are no image files in this repo. No audio files either. No libraries, no frameworks, no dependencies. Open the HTML file and a survival shooter boots up with a glowing cyan title screen, layered sound effects, and four distinct enemy types. All of it generated from math at runtime.
 
-No build step. No dependencies. No external assets. Not even audio files. Everything, the graphics, the physics, the sound effects, is generated at runtime. Open the HTML file and you're playing.
+Triangles are drones -- they face you and rush. Diamonds are shooters that keep their distance and fire back. Hexagons are tanks, slow and heavily armored. Small circles are swarms, weak alone but suffocating in groups. The shapes aren't a style choice; they're the only visual language you need to read the battlefield instantly.
 
-## Gameplay
+The audio is probably the most interesting part. Explosions are random noise buffers with square-root decay envelopes so they crunch instead of pop. The shoot sound is a square wave sweeping from 800Hz to 200Hz in 60 milliseconds. Wave-start fanfares stack three oscillators with staggered timing. Every sound is a few lines of Web Audio API code doing what would normally take a WAV file.
 
-Fight through escalating waves of enemies in a dark, neon void. Manage your HP, rack up a score, and try to survive as long as possible.
+Canvas 2D handles the rendering: glow effects on bullets, trails behind projectiles, a scrolling star field, and a faint cyan grid that makes the void feel like it has depth. Each damaged enemy shows an HP bar so you can prioritize targets.
 
-### Enemy Types (Shape = Identity)
-- **Drones** (triangles) - Face and rush toward you
-- **Shooters** (diamonds) - Keep distance and fire back
-- **Tanks** (hexagons) - Slow, heavy, absorb punishment
-- **Swarms** (small circles) - Weak individually, overwhelming in groups
+WASD to move. Mouse to aim and shoot. Shift to dash. Survive.
 
-Each enemy shows an HP bar when damaged so you can prioritize targets.
-
-## Technical Details
-
-The most interesting part of this project is what's NOT in the repo: no image files, no audio files, no external libraries.
-
-**Graphics**: All rendering is Canvas 2D with glow effects, bullet trails, a star field background, and a subtle cyan grid overlay. Enemy shapes encode their type (triangles = fast, hexagons = tough).
-
-**Audio**: Every sound effect is synthesized in real-time using the Web Audio API. Explosions use random noise buffers with square-root decay envelopes. Shoot sounds are frequency sweeps from 800Hz to 200Hz. Wave-start fanfares use layered oscillators. All generated on the fly from mathematical waveforms.
-
-**UI**: HUD displays score, wave number, and HP bar. Game over screen shows final stats.
-
-## Tech
-
-HTML5 Canvas, vanilla JavaScript, Web Audio API. Zero external dependencies. ~1 file, ~0 imports.
+One file. Zero imports.
